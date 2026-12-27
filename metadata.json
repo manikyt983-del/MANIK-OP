@@ -1,0 +1,6 @@
+{
+  "name": "MANIK OP TOURNAMENT",
+  "description": "Free Fire tournament registration and match hub with tactical dark design, player profiles, and real-time slot management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

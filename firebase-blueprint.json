@@ -1,0 +1,463 @@
+{
+  "entities": {
+    "PrivatePlayerInfo": {
+      "title": "PrivatePlayerInfo",
+      "description": "Owner-only PII record storing a registered player's legal name, phone number, and authentication email.",
+      "type": "object",
+      "properties": {
+        "authUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning player."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "pattern": "^[\\p{L}0-9 .,'\\-]+$",
+          "description": "Player's real full name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 15,
+          "pattern": "^\\+?[0-9]{10,15}$",
+          "description": "Player's contact phone number in digits with optional leading +."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Player authentication email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": ["authUid", "fullName", "phone", "email", "createdAt", "updatedAt"]
+    },
+    "PublicPlayerProfile": {
+      "title": "PublicPlayerProfile",
+      "description": "Publicly visible Free Fire gaming identity separated from PII.",
+      "type": "object",
+      "properties": {
+        "authUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning player."
+        },
+        "ign": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "description": "In-game name displayed in lobbies and leaderboards."
+        },
+        "ffUid": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 12,
+          "pattern": "^[0-9]{8,12}$",
+          "description": "Free Fire numeric player UID."
+        },
+        "matchesPlayed": {
+          "type": "integer",
+          "description": "Total tournaments participated in."
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Total tournament victories."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["authUid", "ign", "ffUid", "matchesPlayed", "wins", "createdAt", "updatedAt"]
+    },
+    "MyMatchEntry": {
+      "title": "MyMatchEntry",
+      "description": "Player-owned mirror of a joined tournament slot for fast My Matches queries.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tournamentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tournamentTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Battle Royale", "Clash Squad", "Lone Wolf", "Custom Rooms"]
+        },
+        "mapName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "format": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "entryFee": {
+          "type": "integer"
+        },
+        "prizePool": {
+          "type": "integer"
+        },
+        "startTimeLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "ign": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "ffUid": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 12,
+          "pattern": "^[0-9]{8,12}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "live", "completed", "cancelled"]
+        },
+        "registeredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "tournamentId",
+        "tournamentTitle",
+        "mode",
+        "mapName",
+        "format",
+        "entryFee",
+        "prizePool",
+        "startTimeLabel",
+        "ign",
+        "ffUid",
+        "status",
+        "registeredAt"
+      ]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire tournament listing managed by admins and readable by signed-in players.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Battle Royale", "Clash Squad", "Lone Wolf", "Custom Rooms"]
+        },
+        "mapName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "format": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "entryFee": {
+          "type": "integer"
+        },
+        "prizePool": {
+          "type": "integer"
+        },
+        "perKill": {
+          "type": "integer"
+        },
+        "maxSlots": {
+          "type": "integer"
+        },
+        "registeredCount": {
+          "type": "integer"
+        },
+        "startTimeLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "live", "completed"]
+        },
+        "imageKey": {
+          "type": "string",
+          "enum": ["hero", "bermuda", "clash", "lone_wolf"]
+        },
+        "roomReady": {
+          "type": "boolean"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "featured": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "mode",
+        "mapName",
+        "format",
+        "entryFee",
+        "prizePool",
+        "perKill",
+        "maxSlots",
+        "registeredCount",
+        "startTimeLabel",
+        "status",
+        "imageKey",
+        "roomReady",
+        "featured"
+      ]
+    },
+    "TournamentRegistration": {
+      "title": "TournamentRegistration",
+      "description": "Individual player slot record inside a tournament.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tournamentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ign": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "ffUid": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 12,
+          "pattern": "^[0-9]{8,12}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "checked_in"]
+        },
+        "registeredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "tournamentId", "ign", "ffUid", "status", "registeredAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Admin-managed public player standings entry without any PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ign": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "ffUid": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 12,
+          "pattern": "^[0-9]{8,12}$"
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "kills": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        }
+      },
+      "required": ["userId", "ign", "ffUid", "wins", "kills", "points"]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Protected custom-room lobby credentials shared strictly with admins and registered players once roomReady is enabled.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "roomPassword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "serverRegion": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roomId", "roomPassword", "updatedAt"]
+    },
+    "WalletSummary": {
+      "title": "WalletSummary",
+      "description": "Player wallet ledger totals updated strictly by verified admins; players may only read or initialize to zero.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "availableBalance": { "type": "integer" },
+        "totalDeposited": { "type": "integer" },
+        "totalWinnings": { "type": "integer" },
+        "totalWithdrawn": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "availableBalance", "totalDeposited", "totalWinnings", "totalWithdrawn", "updatedAt"]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Owner-only saved payout destination for withdrawals (UPI, bKash, Nagad, or Bank Transfer).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "methodType": { "type": "string", "enum": ["UPI", "bKash", "Nagad", "Bank"] },
+        "accountHolder": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "accountValue": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "bankCode": { "type": "string", "maxLength": 24 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "methodType", "accountHolder", "accountValue", "isDefault", "createdAt"]
+    },
+    "WalletRequest": {
+      "title": "WalletRequest",
+      "description": "Deposit or withdrawal request submitted by a player and verified by an organizer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ign": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal"] },
+        "amount": { "type": "integer" },
+        "methodType": { "type": "string", "enum": ["UPI", "bKash", "Nagad", "Bank"] },
+        "accountHolder": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "accountValue": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "referenceId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "ign",
+        "type",
+        "amount",
+        "methodType",
+        "accountHolder",
+        "accountValue",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/PrivatePlayerInfo" },
+      "description": "Strictly owner-only PII document containing full name, phone number, and auth email."
+    },
+    "/users/{userId}/public/profile": {
+      "schema": { "$ref": "#/entities/PublicPlayerProfile" },
+      "description": "Public gaming profile containing IGN, Free Fire UID, and match stats."
+    },
+    "/users/{userId}/myMatches/{tournamentId}": {
+      "schema": { "$ref": "#/entities/MyMatchEntry" },
+      "description": "Owner-only mirror of tournaments the player has joined."
+    },
+    "/users/{userId}/wallet/summary": {
+      "schema": { "$ref": "#/entities/WalletSummary" },
+      "description": "Owner-readable wallet totals managed exclusively by verified admins."
+    },
+    "/users/{userId}/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Strictly owner-only saved payout destinations for prize withdrawals."
+    },
+    "/walletRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/WalletRequest" },
+      "description": "Player deposit and withdrawal requests reviewed by organizers."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament catalog readable by authenticated players and managed by admins."
+    },
+    "/tournaments/{tournamentId}/registrations/{userId}": {
+      "schema": { "$ref": "#/entities/TournamentRegistration" },
+      "description": "Player slot registrations for a persisted tournament document."
+    },
+    "/tournaments/{tournamentId}/roomCredentials/info": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Protected Room ID and Password readable only by admins or joined players after release."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard standings containing only non-PII gaming metrics."
+    }
+  }
+}
